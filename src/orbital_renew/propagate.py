@@ -23,7 +23,7 @@ def propagate(tle, start_min: float=0, duration_min: float=180, step_min: float=
     sat=Satrec.twoline2rv(tle.line1,tle.line2)
     out=[]; t=start_min
     while t<=start_min+duration_min+1e-9:
-        jd=sat.jdsatepoch + t/1440.0
+        jd=sat.jdsatepoch + sat.jdsatepochF + t/1440.0
         err,r,v=sat.sgp4(jd,0.0)
         if err!=0: out.append(Sample(t,err,None,None))  # failure preserved as gap
         else: out.append(Sample(t,0,tuple(r),tuple(v)))

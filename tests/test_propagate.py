@@ -16,7 +16,7 @@ def test_failure_preserved_as_gap(monkeypatch):
     import orbital_renew.propagate as p
     orig=p.Satrec.twoline2rv
     class Fake:
-        jdsatepoch=2454729.5
+        jdsatepoch=2454729.5; jdsatepochF=0.51782528
         def sgp4(self,jd,fr): return (6,(0,0,0),(0,0,0))
     monkeypatch.setattr(p.Satrec,"twoline2rv",staticmethod(lambda a,b: Fake()))
     s=p.propagate(tle,0,4,2); assert len(s)==3 and all(x.error==6 and x.position_km is None for x in s)
