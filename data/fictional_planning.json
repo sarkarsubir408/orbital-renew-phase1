@@ -1,0 +1,90 @@
+{
+  "label": "FICTIONAL planning fixture - invented items/requirements/scores; not real objects, profit, or mission planning",
+  "assumptions": [
+    "Each fictional item: choose disposal, recovery, or skip",
+    "Score is an arbitrary fictional utility, not money/profit",
+    "Missing requirement = unknown -> item unresolved, never treated as zero"
+  ],
+  "items": [
+    {
+      "id": "F1",
+      "mass_kg": 120,
+      "disposal": {
+        "energy_kwh": 40,
+        "storage_kg": 0,
+        "score": 30
+      },
+      "recovery": {
+        "energy_kwh": 90,
+        "storage_kg": 80,
+        "score": 85
+      }
+    },
+    {
+      "id": "F2",
+      "mass_kg": 60,
+      "disposal": {
+        "energy_kwh": 25,
+        "storage_kg": 0,
+        "score": 22
+      },
+      "recovery": {
+        "energy_kwh": 55,
+        "storage_kg": 40,
+        "score": 60
+      }
+    },
+    {
+      "id": "F3",
+      "mass_kg": 200,
+      "disposal": {
+        "energy_kwh": 70,
+        "storage_kg": 0,
+        "score": 45
+      },
+      "recovery": {
+        "energy_kwh": 160,
+        "storage_kg": 150,
+        "score": 120
+      }
+    },
+    {
+      "id": "F4",
+      "mass_kg": 30,
+      "disposal": {
+        "energy_kwh": 15,
+        "storage_kg": 0,
+        "score": 12
+      },
+      "recovery": {
+        "energy_kwh": null,
+        "storage_kg": 20,
+        "score": 35
+      }
+    },
+    {
+      "id": "F5",
+      "mass_kg": 90,
+      "disposal": {
+        "energy_kwh": 35,
+        "storage_kg": 0,
+        "score": 28
+      },
+      "recovery": {
+        "energy_kwh": 80,
+        "storage_kg": 60,
+        "score": 70
+      }
+    }
+  ],
+  "presets": {
+    "tight": {
+      "energy_kwh": 120,
+      "storage_kg": 60
+    },
+    "generous": {
+      "energy_kwh": 400,
+      "storage_kg": 300
+    }
+  }
+}

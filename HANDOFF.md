@@ -15,3 +15,8 @@
 - Seeded synthetic perturbations (mean anomaly + mean motion), deterministic comparison, spread mean/std/p95/max, valid/failed counts. Explicitly not measured covariance/accuracy.
 - M2 backup: remote 2f728ef6f9204b3773ff77c91d822a161fecfee0; Drive ZIP orbital-renew-phase1-M02-1ac1848.zip sha256 f4eee8fe128b012da6df2c7e956680058a4e2ab8dc775a95a692be92f8ef31ea.
 - Next: M4 fictional planning optimization.
+
+## M4 — Fictional planning optimization
+- Exact search, disposal vs recovery, disposal-only + greedy baseline comparisons, feasible/infeasible/unresolved, missing requirement = unknown. Fictional score, not profit; recovery not presumed to win.
+- M3 backup: remote cde275109d1b945e2a3f882cd23ab3d15a8b31d0; Drive ZIP orbital-renew-phase1-M03-dfc8b41.zip sha256 cba535ffa4ee0bc16817fcc3a8e86d84db29007f1c7a8bef70552dff3b0ea702.
+- Next: M5 Streamlit dashboard + deliverables.
