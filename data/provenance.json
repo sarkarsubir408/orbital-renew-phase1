@@ -1,0 +1,15 @@
+{
+  "object": "ISS (ZARYA) historical example element set",
+  "catalog_number": 25544,
+  "epoch_utc": "2008-09-20T12:25:40.104Z",
+  "source": "Widely published TLE format example (Wikipedia 'Two-line element set', accessed 2026-12-18; originally NORAD/USSF element set format)",
+  "source_url": "https://en.wikipedia.org/wiki/Two-line_element_set",
+  "units": {
+    "angles": "degrees",
+    "mean_motion": "revolutions/day",
+    "eccentricity": "dimensionless (implied decimal point)"
+  },
+  "sha256_of_file": "28215d0eeb05520eb7dcc68930c6278bebd2a91cb229224333ff911a283a2500",
+  "purpose": "Offline Phase I computational demonstration only. Historical, stale for any operational use. No debris status is inferred from orbital elements. No live feed.",
+  "validation_status": "structure and TLE checksums validated by tests"
+}
