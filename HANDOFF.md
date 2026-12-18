@@ -20,3 +20,9 @@
 - Exact search, disposal vs recovery, disposal-only + greedy baseline comparisons, feasible/infeasible/unresolved, missing requirement = unknown. Fictional score, not profit; recovery not presumed to win.
 - M3 backup: remote cde275109d1b945e2a3f882cd23ab3d15a8b31d0; Drive ZIP orbital-renew-phase1-M03-dfc8b41.zip sha256 cba535ffa4ee0bc16817fcc3a8e86d84db29007f1c7a8bef70552dff3b0ea702.
 - Next: M5 Streamlit dashboard + deliverables.
+
+## M5 — Dashboard and deliverables
+- Streamlit app.py: Historical -> Orbit -> Uncertainty -> Fictional planning, tight/generous presets + custom, recalculates on input, assumptions visible.
+- Docs: VERIFICATION_REPORT, PRESENTER_WALKTHROUGH, REFERENCE_NOTE.
+- M4 backup: remote 5b0d8cebe271ab94fd102ac9d3cf645de2ce298c; Drive ZIP orbital-renew-phase1-M04-51bd4b3.zip sha256 9943015fcc446a70f012b0b5b32b5872480484869034d2fe164da34aeaab17bb.
+- Status: ready for audit (not audited).
