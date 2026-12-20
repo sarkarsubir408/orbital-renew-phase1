@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="118" viewBox="0 0 510 118" aria-hidden="true" fill="none">
+    <defs>
+      <pattern id="stars" height="59" width="112" patternUnits="userSpaceOnUse">
+        <circle cx="8" cy="28" r="0.9" fill="#acd2e7"/><circle cx="87" cy="54" r="1" fill="#6991bd"/>
+        <path d="M62 14h5m-2.5-2.5v5" stroke="#a5c7d6" stroke-width=".8"/>
+      </pattern>
+      <radialGradient id="globe" cx="0.27" cy="0.1" r="0.91">
+        <stop stop-color="#235479"/><stop offset="1" stop-color="#0b2039"/>
+      </radialGradient>
+    </defs>
+    <path fill="url(#stars)" opacity=".7" d="M0 0h510v118H0z"/>
+    <g transform="translate(335 110) rotate(-18)" stroke="#5394ac" stroke-width="0.8">
+      <circle r="98" fill="url(#globe)"/>
+      <g opacity="0.65">
+        <ellipse rx="49" ry="98"/><ellipse rx="86" ry="98"/>
+        <path d="M0 -98v196M-98 0h196"/>
+        <ellipse cy="-33" rx="92" ry="13"/><ellipse cy="-62" rx="75" ry="11"/>
+        <ellipse cy="-85" rx="48" ry="7"/>
+      </g>
+    </g>
+    <g transform="translate(318 95) rotate(-17)">
+      <path d="M-207 0a207 44 0 0 1 124 -40 M80 -41a207 44 0 0 1 127 41" stroke="#5dc7bc"/>
+      <path d="M-207 0a207 44 0 0 0 414 0" stroke="#8df3db" stroke-width="1.6"/>
+      <circle cx="141" cy="32" r="10" fill="#51e5c7" opacity=".17"/>
+      <circle cx="141" cy="32" r="5" fill="#89ffde"/>
+    </g>
+    <path d="M70 8Q406 0 464 132" stroke="#a8d3e3" stroke-dasharray="3 5" opacity=".67"/>
+    <path d="M177 50h10m-5-5v10" stroke="#f6ce80" stroke-width="1.5"/>
+  </svg>
