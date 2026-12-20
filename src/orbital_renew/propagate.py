@@ -31,13 +31,20 @@ def propagate(tle, start_min: float=0, duration_min: float=180, step_min: float=
     return out
 
 def verification(tle):
-    """Compare epoch state vs independent analytic checks.
-    Reference: published example period ~91.6 min (mean motion 15.72125391 rev/day);
-    altitude sanity band for this historical ISS element set ~330-360 km.
-    GMAT validation: not performed."""
-    s=propagate(tle,0,2,2)[0]
-    return {"period_min":tle.period_minutes,"period_reference_min":1440/15.72125391,
-      "period_diff_min":abs(tle.period_minutes-1440/15.72125391),
-      "epoch_altitude_km":s.altitude_km,"epoch_speed_km_s":s.speed_km_s,
-      "altitude_in_expected_band": bool(s.altitude_km and 300<s.altitude_km<400),
-      "gmat_validation":"not performed"}
+    """Check the historical ISS fixture's arithmetic and rough altitude band.
+
+    Both periods use the same TLE mean motion. Agreement cannot verify a
+    propagated state vector. The 300–400 km band is a rough sanity check.
+    """
+    epoch = propagate(tle, 0, 2, 2)[0]
+    fixture_period = 1440 / 15.72125391  # Minutes per day / fixture revolutions per day.
+    return {
+        "period_check": "Arithmetic consistency only. Both periods use the same TLE mean motion.",
+        "period_min": tle.period_minutes,
+        "period_reference_min": fixture_period,
+        "period_diff_min": abs(tle.period_minutes - fixture_period),
+        "epoch_altitude_km": epoch.altitude_km,
+        "epoch_speed_km_s": epoch.speed_km_s,
+        "altitude_in_expected_band": epoch.altitude_km is not None and 300 < epoch.altitude_km < 400,
+        "gmat_validation": "not performed",
+    }

@@ -1,20 +1,50 @@
-"""Plotly orbit view (M2): Earth sphere + trajectory, gaps preserved."""
-import numpy as np, plotly.graph_objects as go
+"""Historical SGP4 samples in TEME coordinates, with a spherical Earth."""
+import numpy as np
+import plotly.graph_objects as go
+
 from .propagate import EARTH_RADIUS_KM
+
+
 def orbit_figure(samples):
-    ok=[s for s in samples if s.position_km]
-    # insert None breaks where failures occur
-    xs,ys,zs=[],[],[]
-    for s in samples:
-        if s.position_km: xs.append(s.position_km[0]); ys.append(s.position_km[1]); zs.append(s.position_km[2])
-        else: xs.append(None); ys.append(None); zs.append(None)
-    u=np.linspace(0,2*np.pi,40); v=np.linspace(0,np.pi,20)
-    ex=EARTH_RADIUS_KM*np.outer(np.cos(u),np.sin(v)); ey=EARTH_RADIUS_KM*np.outer(np.sin(u),np.sin(v)); ez=EARTH_RADIUS_KM*np.outer(np.ones_like(u),np.cos(v))
-    fig=go.Figure()
-    fig.add_trace(go.Surface(x=ex,y=ey,z=ez,opacity=0.55,showscale=False,name="Earth (spherical approx.)"))
-    fig.add_trace(go.Scatter3d(x=xs,y=ys,z=zs,mode="lines",name="SGP4 trajectory (TEME, km)"))
-    if ok: fig.add_trace(go.Scatter3d(x=[ok[0].position_km[0]],y=[ok[0].position_km[1]],z=[ok[0].position_km[2]],mode="markers",name="Start"))
-    fig.update_layout(title="Historical orbit — SGP4/TEME, km (gaps = failed samples)",
-      scene=dict(xaxis_title="x km",yaxis_title="y km",zaxis_title="z km",aspectmode="data"),
-      margin=dict(l=0,r=0,t=40,b=0))
+    longitude = np.linspace(0, 2 * np.pi, 72)
+    polar = np.linspace(0, np.pi, 36)
+    fig = go.Figure()
+    fig.add_surface(
+        x=EARTH_RADIUS_KM * np.outer(np.cos(longitude), np.sin(polar)),
+        y=EARTH_RADIUS_KM * np.outer(np.sin(longitude), np.sin(polar)),
+        z=EARTH_RADIUS_KM * np.outer(np.ones_like(longitude), np.cos(polar)),
+        colorscale=[[0, "#102944"], [1, "#346785"]],
+        opacity=0.8, showscale=False, showlegend=False, hoverinfo="skip",
+        name="Earth (spherical approximation)",
+    )
+
+    # Preserve each failed sample as a break rather than drawing through it.
+    positions = [s.position_km or (None, None, None) for s in samples]
+    fig.add_scatter3d(
+        x=[p[0] for p in positions], y=[p[1] for p in positions], z=[p[2] for p in positions],
+        customdata=[s.minutes_from_epoch for s in samples],
+        mode="lines", line=dict(width=5, color="#5BF4E5"), connectgaps=False,
+        name="SGP4 path",
+        hovertemplate=(
+            "%{customdata:g} min from epoch · TEME<br>"
+            "x %{x:.1f} km<br>y %{y:.1f} km<br>z %{z:.1f} km<extra></extra>"
+        ),
+    )
+    first = next((s for s in samples if s.position_km), None)
+    if first:
+        x, y, z = first.position_km
+        fig.add_scatter3d(
+            x=[x], y=[y], z=[z], mode="markers", name="First valid",
+            marker=dict(size=6, color="#FFCB67", line=dict(color="#0A1728", width=1)),
+            hovertemplate=f"First valid sample · {first.minutes_from_epoch:g} min from epoch<extra></extra>",
+        )
+    fig.update_layout(
+        height=400, margin=dict(l=0, r=0, t=0, b=0), paper_bgcolor="#0A1728",
+        scene=dict(
+            aspectmode="data", camera=dict(eye=dict(x=1.35, y=-0.8, z=0.65)),
+            xaxis_visible=False, yaxis_visible=False, zaxis_visible=False,
+        ),
+        legend=dict(orientation="h", x=0.5, xanchor="center", y=0.02, yanchor="bottom",
+                    font=dict(size=13, color="#F0F7FF"), bgcolor="#0A1728"),
+    )
     return fig
